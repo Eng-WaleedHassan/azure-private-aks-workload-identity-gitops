@@ -1,0 +1,13 @@
+# Secrets & local overrides
+*.pfx
+*.key
+*.pem
+*.local.json
+.env
+reports/
+exports/
+*.csv
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
