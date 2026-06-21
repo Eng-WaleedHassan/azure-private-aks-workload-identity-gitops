@@ -1,0 +1,14 @@
+// 1. OOMKilled Containers in Last 24h
+KubePodInventory
+| where TimeGenerated > ago(24h)
+| where ContainerStatusReason == "OOMKilled"
+| summarize OOMCount = count() by ClusterName, Namespace, Name, ContainerName
+| order by OOMCount desc
+
+// 2. Node Memory & CPU Saturation (> 85%)
+InsightsMetrics
+| where TimeGenerated > ago(1h) and Namespace == "container.azm.ms/kubelet"
+| where Name in ("cpuUsagePercentage", "memoryRssPercentage")
+| summarize AvgPct = round(avg(Val), 1), MaxPct = round(max(Val), 1) by Computer, Name
+| where MaxPct > 85
+| order by MaxPct desc
